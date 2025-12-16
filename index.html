@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcoo - Math Mastery App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #f94144;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+            --sidebar-width: 300px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Theme Variables */
+        body.dark-theme {
+            --primary: #6c8eff;
+            --primary-light: #7d9fff;
+            --secondary: #5a67d8;
+            --accent: #ff6b9d;
+            --light: #1a1a2e;
+            --dark: #e9ecef;
+            --gray: #a0aec0;
+            --success: #00e5ff;
+            --warning: #ffb347;
+            --danger: #ff6b6b;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: var(--dark);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: white;
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .menu-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        /* Drawer Navigation */
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100%;
+            background: white;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+        }
+
+        body.dark-theme .drawer {
+            background: #1a1a2e;
+            color: var(--dark);
+        }
+
+        .drawer.open {
+            left: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        body.dark-theme .drawer-header {
+            border-bottom-color: #2d3748;
+        }
+
+        .drawer-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .close-drawer {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-drawer:hover {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.8rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        body.dark-theme .nav-link {
+            color: var(--dark);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: linear-gradient(to right, rgba(67, 97, 238, 0.1), rgba(63, 55, 201, 0.05));
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+            transform: translateX(5px);
+        }
+
+        body.dark-theme .nav-link:hover, body.dark-theme .nav-link.active {
+            background: linear-gradient(to right, rgba(108, 142, 255, 0.2), rgba(90, 103, 216, 0.1));
+        }
+
+        .nav-link i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-divider {
+            height: 1px;
+            background: var(--light);
+            margin: 1.5rem 0;
+        }
+
+        body.dark-theme .nav-divider {
+            background: #2d3748;
+        }
+
+        /* Drawer Bottom Section */
+        .drawer-bottom {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--light);
+        }
+
+        body.dark-theme .drawer-bottom {
+            border-top-color: #2d3748;
+        }
+
+        .theme-switch-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-theme .theme-switch-container {
+            background: rgba(108, 142, 255, 0.1);
+        }
+
+        .theme-switch-label {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+        }
+
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .theme-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .theme-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .theme-slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .theme-slider:before {
+            transform: translateX(30px);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .share-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: var(--border-radius);
+            border: none;
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .share-btn:nth-child(2) {
+            background: linear-gradient(to right, #25D366, #128C7E);
+        }
+
+        .share-btn:nth-child(3) {
+            background: linear-gradient(to right, #1DA1F2, #0d8bd9);
+        }
+
+        .about-section {
+            padding: 1rem;
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        body.dark-theme .about-section {
+            background: rgba(108, 142, 255, 0.1);
+        }
+
+        .about-section h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .app-version {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Progress Dashboard */
+        .dashboard {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-theme .dashboard {
+            background: #1a1a2e;
+        }
+
+        .dashboard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%234361ee" opacity="0.1"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .dashboard-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        body.dark-theme .dashboard-title {
+            color: var(--dark);
+        }
+
+        .dashboard-title i {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-theme .progress-card {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        }
+
+        .progress-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .progress-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .progress-card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body.dark-theme .progress-card-title {
+            color: var(--dark);
+        }
+
+        .progress-card-score {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-theme .progress-bar {
+            background: #2d3748;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        .progress-percentage {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray);
+            text-align: right;
+        }
+
+        .progress-chart {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-container {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        body.dark-theme .chart-container {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body.dark-theme .chart-title {
+            color: var(--dark);
+        }
+
+        .chart {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            padding: 1rem 0;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--primary), var(--primary-light));
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: height 1s ease;
+        }
+
+        .chart-bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .chart-bar-value {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-theme .stat-card {
+            background: #1a1a2e;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-card:nth-child(2) {
+            border-top-color: var(--accent);
+        }
+
+        .stat-card:nth-child(3) {
+            border-top-color: var(--success);
+        }
+
+        .stat-card:nth-child(4) {
+            border-top-color: var(--warning);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            color: var(--accent);
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            color: var(--success);
+        }
+
+        .stat-card:nth-child(4) .stat-icon {
+            color: var(--warning);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-theme .feature-card {
+            background: #1a1a2e;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        body.dark-theme .feature-title {
+            color: var(--dark);
+        }
+
+        .feature-desc {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Learning Pages with Background Images */
+        .learning-page {
+            position: relative;
+        }
+
+        .learning-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            opacity: 0.1;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #squares::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" stroke="%234361ee" stroke-width="2" fill="none"/><rect x="20" y="20" width="60" height="60" fill="%234361ee" opacity="0.3"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        #tables::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,10 L90,10 L90,90 L10,90 Z" fill="none" stroke="%234361ee" stroke-width="2"/><line x1="10" y1="30" x2="90" y2="30" stroke="%234361ee" stroke-width="1"/><line x1="10" y1="50" x2="90" y2="50" stroke="%234361ee" stroke-width="1"/><line x1="10" y1="70" x2="90" y2="70" stroke="%234361ee" stroke-width="1"/><line x1="30" y1="10" x2="30" y2="90" stroke="%234361ee" stroke-width="1"/><line x1="50" y1="10" x2="50" y2="90" stroke="%234361ee" stroke-width="1"/><line x1="70" y1="10" x2="70" y2="90" stroke="%234361ee" stroke-width="1"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        #cubes::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 90,30 90,70 50,90 10,70 10,30" fill="%234361ee" opacity="0.2"/><polygon points="50,30 80,45 80,75 50,90 20,75 20,45" fill="%234361ee" opacity="0.4"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        #primes::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%234361ee" opacity="0.1"/><circle cx="30" cy="30" r="8" fill="%234361ee" opacity="0.6"/><circle cx="70" cy="30" r="8" fill="%234361ee" opacity="0.6"/><circle cx="50" cy="70" r="8" fill="%234361ee" opacity="0.6"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        #tricks::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 L90,90 L10,90 Z" fill="%234361ee" opacity="0.2"/><circle cx="50" cy="50" r="20" fill="%234361ee" opacity="0.4"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        /* Quiz pages background */
+        .quiz-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            opacity: 0.1;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #quiz-squares::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" stroke="%23f72585" stroke-width="2" fill="none"/><text x="50" y="55" text-anchor="middle" font-size="20" fill="%23f72585">?</text></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        #quiz-tables::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,10 L90,10 L90,90 L10,90 Z" fill="none" stroke="%23f72585" stroke-width="2"/><text x="50" y="55" text-anchor="middle" font-size="20" fill="%23f72585">?</text></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        #quiz-cubes::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 90,30 90,70 50,90 10,70 10,30" fill="%23f72585" opacity="0.2"/><text x="50" y="55" text-anchor="middle" font-size="20" fill="%23f72585">?</text></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        #quiz-primes::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23f72585" opacity="0.1"/><text x="50" y="55" text-anchor="middle" font-size="20" fill="%23f72585">?</text></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        body.dark-theme .page-title {
+            color: var(--dark);
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .page-title i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(67, 97, 238, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .learning-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        body.dark-theme .learning-container {
+            background: #1a1a2e;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .number-card {
+            background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
+            border-radius: var(--border-radius);
+            padding: 1.2rem 0.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #dee2e6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-theme .number-card {
+            background: linear-gradient(to bottom right, #2d3748, #1a202c);
+            border-color: #4a5568;
+        }
+
+        .number-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        body.dark-theme .number {
+            color: var(--dark);
+        }
+
+        .value {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .card-label {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 0.7rem;
+            background: var(--primary-light);
+            color: white;
+            padding: 0.1rem 0.5rem;
+            border-radius: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .math-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .math-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .math-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+        }
+
+        body.dark-theme .math-table td {
+            border-bottom: 1px solid #4a5568;
+        }
+
+        .math-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        body.dark-theme .math-table tr:nth-child(even) {
+            background-color: #2d3748;
+        }
+
+        .math-table tr:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        body.dark-theme .math-table tr:hover {
+            background-color: rgba(108, 142, 255, 0.1);
+        }
+
+        /* Quiz Pages */
+        .quiz-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        body.dark-theme .quiz-container {
+            background: #1a1a2e;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f1f3f5;
+        }
+
+        body.dark-theme .quiz-header {
+            border-bottom-color: #2d3748;
+        }
+
+        .quiz-progress {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        body.dark-theme .quiz-progress {
+            background: #2d3748;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--success));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: var(--border-radius);
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        body.dark-theme .option {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+        }
+
+        body.dark-theme .option:hover {
+            background: #4a5568;
+        }
+
+        .option.selected {
+            background: rgba(67, 97, 238, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        body.dark-theme .option.selected {
+            background: rgba(108, 142, 255, 0.2);
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .result-icon {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 1.5rem;
+        }
+
+        .result-score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        body.dark-theme .result-score {
+            color: var(--dark);
+        }
+
+        .result-message {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .grid-container {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-chart {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Animation for number cards */
+        @keyframes cardAppear {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .number-card {
+            animation: cardAppear 0.3s ease forwards;
+            opacity: 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid #dee2e6;
+            margin-top: 2rem;
+        }
+
+        body.dark-theme footer {
+            border-top-color: #2d3748;
+        }
+
+        /* Calculation Tricks */
+        .trick-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--success);
+        }
+
+        body.dark-theme .trick-card {
+            background: #1a1a2e;
+        }
+
+        .trick-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        body.dark-theme .trick-title {
+            color: var(--dark);
+        }
+
+        .trick-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .trick-example {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        body.dark-theme .trick-example {
+            background: #2d3748;
+            color: var(--dark);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo">CALCOO</div>
+            <div class="logo-subtitle">Math Mastery for Competitive Exams</div>
+        </div>
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Drawer Navigation -->
+    <nav class="drawer" id="drawer">
+        <div class="drawer-header">
+            <div class="drawer-title">Calcoo Menu</div>
+            <button class="close-drawer" id="closeDrawer">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="#" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="squares">
+                    <i class="fas fa-square"></i> Squares (1-50)
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="tables">
+                    <i class="fas fa-times"></i> Tables (up to 30)
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="cubes">
+                    <i class="fas fa-cube"></i> Cubes (1-15)
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="primes">
+                    <i class="fas fa-leaf"></i> Prime Numbers
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="tricks">
+                    <i class="fas fa-lightbulb"></i> Calculation Tricks
+                </a>
+            </li>
+            <li class="nav-divider"></li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="quiz-squares">
+                    <i class="fas fa-question-circle"></i> Squares Quiz
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="quiz-tables">
+                    <i class="fas fa-question-circle"></i> Tables Quiz
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="quiz-cubes">
+                    <i class="fas fa-question-circle"></i> Cubes Quiz
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="quiz-primes">
+                    <i class="fas fa-question-circle"></i> Primes Quiz
+                </a>
+            </li>
+        </ul>
+
+        <!-- Drawer Bottom Section -->
+        <div class="drawer-bottom">
+            <div class="theme-switch-container">
+                <div class="theme-switch-label">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </div>
+                <label class="theme-switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="theme-slider"></span>
+                </label>
+            </div>
+
+            <div class="share-buttons">
+                <button class="share-btn" id="shareApp">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+                <button class="share-btn" id="shareWhatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </button>
+                <button class="share-btn" id="shareTwitter">
+                    <i class="fab fa-twitter"></i> Twitter
+                </button>
+            </div>
+
+            <div class="about-section">
+                <h4>About Calcoo</h4>
+                <p>Calcoo helps you master math for competitive exams like SSC, Railways, Banking, and more. Learn squares, cubes, tables, prime numbers, and calculation tricks with interactive quizzes.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">Version 2.0 • 2025 Edition</p>
+            </div>
+        </div>
+
+        <div class="app-version">Calcoo v2.0 • 2025 Edition</div>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Progress saved successfully!</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section class="page active" id="home">
+            <div class="hero">
+                <h1>Master Math for Competitive Exams</h1>
+                <p>Calcoo helps you learn squares, cubes, multiplication tables, prime numbers, and calculation tricks for SSC, Railways, and other competitive exams with interactive quizzes and modern learning tools.</p>
+                <button class="btn btn-primary" id="startLearning">
+                    <i class="fas fa-play-circle"></i> Start Learning
+                </button>
+            </div>
+
+            <!-- Progress Dashboard -->
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h2 class="dashboard-title">
+                        <i class="fas fa-chart-line"></i> Your Progress Dashboard
+                    </h2>
+                    <button class="btn btn-outline" id="resetProgress">
+                        <i class="fas fa-redo"></i> Reset Progress
+                    </button>
+                </div>
+
+                <div class="progress-stats" id="progressStats">
+                    <!-- Progress cards will be loaded by JavaScript -->
+                </div>
+
+                <div class="progress-chart">
+                    <div class="chart-container">
+                        <h3 class="chart-title">
+                            <i class="fas fa-chart-bar"></i> Quiz Performance
+                        </h3>
+                        <div class="chart" id="quizChart">
+                            <!-- Chart bars will be loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 class="chart-title">
+                            <i class="fas fa-trophy"></i> Learning Progress
+                        </h3>
+                        <div class="chart" id="learningChart">
+                            <!-- Chart bars will be loaded by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-square"></i>
+                    </div>
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">Squares to Learn</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Cubes to Master</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <div class="stat-number">30</div>
+                    <div class="stat-label">Multiplication Tables</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Practice Questions</div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="feature-title">Memory Techniques</div>
+                    <div class="feature-desc">Learn proven techniques to remember squares, cubes, and tables effortlessly with visual aids and patterns.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="feature-title">Quick Calculations</div>
+                    <div class="feature-desc">Master calculation shortcuts and tricks specifically designed for SSC, Railways, and banking exams.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="feature-title">Interactive Quizzes</div>
+                    <div class="feature-desc">Test your knowledge with timed quizzes and track your progress with detailed performance analytics.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Pages -->
+        <!-- Squares Learning Page -->
+        <section class="page learning-page" id="squares">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-square"></i> Squares (1 to 50)
+                </h2>
+                <div class="action-buttons">
+                    <button class="btn btn-outline" id="squaresQuizBtn">
+                        <i class="fas fa-question-circle"></i> Take Quiz
+                    </button>
+                    <button class="btn btn-primary" id="learnSquares">
+                        <i class="fas fa-lightbulb"></i> Learning Tips
+                    </button>
+                </div>
+            </div>
+            <div class="learning-container">
+                <p style="margin-bottom: 1.5rem; color: var(--gray);">Memorize these squares to speed up your calculations. Focus on patterns like ending digits and differences between consecutive squares.</p>
+                <div class="grid-container" id="squaresGrid"></div>
+            </div>
+        </section>
+
+        <!-- Tables Learning Page -->
+        <section class="page learning-page" id="tables">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-times"></i> Multiplication Tables (up to 30)
+                </h2>
+                <div class="action-buttons">
+                    <button class="btn btn-outline" id="tablesQuizBtn">
+                        <i class="fas fa-question-circle"></i> Take Quiz
+                    </button>
+                    <button class="btn btn-primary" id="learnTables">
+                        <i class="fas fa-lightbulb"></i> Learning Tips
+                    </button>
+                </div>
+            </div>
+            <div class="learning-container">
+                <p style="margin-bottom: 1.5rem; color: var(--gray);">Select a table to view its multiplication values. Practice these tables daily for quick recall during exams.</p>
+                <div class="table-selector" style="margin-bottom: 1.5rem;">
+                    <label for="tableNumber" style="font-weight: 600; margin-right: 1rem;">Select Table:</label>
+                    <select id="tableNumber" style="padding: 0.5rem 1rem; border-radius: 8px; border: 2px solid #dee2e6; font-weight: 600; background: white; color: var(--dark);">
+                        <!-- Options will be populated by JS -->
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table class="math-table" id="multiplicationTable">
+                        <thead>
+                            <tr>
+                                <th>Multiplication</th>
+                                <th>Result</th>
+                                <th>Multiplication</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Table will be populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cubes Learning Page -->
+        <section class="page learning-page" id="cubes">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-cube"></i> Cubes (1 to 15)
+                </h2>
+                <div class="action-buttons">
+                    <button class="btn btn-outline" id="cubesQuizBtn">
+                        <i class="fas fa-question-circle"></i> Take Quiz
+                    </button>
+                    <button class="btn btn-primary" id="learnCubes">
+                        <i class="fas fa-lightbulb"></i> Learning Tips
+                    </button>
+                </div>
+            </div>
+            <div class="learning-container">
+                <p style="margin-bottom: 1.5rem; color: var(--gray);">Cubes are important for advanced calculations. Notice the pattern: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000, 1331, 1728, 2197, 2744, 3375.</p>
+                <div class="grid-container" id="cubesGrid"></div>
+            </div>
+        </section>
+
+        <!-- Prime Numbers Page -->
+        <section class="page learning-page" id="primes">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-leaf"></i> Prime Numbers & Multiples
+                </h2>
+                <div class="action-buttons">
+                    <button class="btn btn-outline" id="primesQuizBtn">
+                        <i class="fas fa-question-circle"></i> Take Quiz
+                    </button>
+                    <button class="btn btn-primary" id="learnPrimes">
+                        <i class="fas fa-lightbulb"></i> Learning Tips
+                    </button>
+                </div>
+            </div>
+            <div class="learning-container">
+                <p style="margin-bottom: 1.5rem; color: var(--gray);">Prime numbers are numbers greater than 1 that have no positive divisors other than 1 and themselves. Memorize the first 20 primes for quick calculations.</p>
+                <div class="grid-container" id="primesGrid"></div>
+            </div>
+        </section>
+
+        <!-- Calculation Tricks Page -->
+        <section class="page learning-page" id="tricks">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-lightbulb"></i> Calculation Tricks for Exams
+                </h2>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="moreTricks">
+                        <i class="fas fa-plus-circle"></i> More Tricks
+                    </button>
+                </div>
+            </div>
+            <div class="learning-container">
+                <div class="trick-card">
+                    <div class="trick-title">
+                        <i class="fas fa-bolt"></i> Square of numbers ending with 5
+                    </div>
+                    <div class="trick-desc">To square a number ending with 5, multiply the number before 5 by its successor, then append 25.</div>
+                    <div class="trick-example">Example: 65² = (6 × 7) = 42, then append 25 → 4225</div>
+                </div>
+                
+                <div class="trick-card">
+                    <div class="trick-title">
+                        <i class="fas fa-bolt"></i> Multiplication by 11
+                    </div>
+                    <div class="trick-desc">To multiply any two-digit number by 11, add the two digits and place the sum between them.</div>
+                    <div class="trick-example">Example: 72 × 11 = 7 (7+2) 2 = 792</div>
+                </div>
+                
+                <div class="trick-card">
+                    <div class="trick-title">
+                        <i class="fas fa-bolt"></i> Percentage calculations
+                    </div>
+                    <div class="trick-desc">To find x% of y, you can find y% of x. Often easier to calculate.</div>
+                    <div class="trick-example">Example: 17% of 50 = 50% of 17 = 8.5</div>
+                </div>
+                
+                <div class="trick-card">
+                    <div class="trick-title">
+                        <i class="fas fa-bolt"></i> Multiplication by 5
+                    </div>
+                    <div class="trick-desc">To multiply by 5, multiply by 10 and then divide by 2.</div>
+                    <div class="trick-example">Example: 248 × 5 = 2480 ÷ 2 = 1240</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Pages -->
+        <!-- Squares Quiz -->
+        <section class="page quiz-page" id="quiz-squares">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-question-circle"></i> Squares Quiz
+                </h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div>
+                        <h3>Test Your Knowledge</h3>
+                        <p>Answer 10 questions about squares of numbers from 1 to 50</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.2rem; font-weight: 600;">Score: <span id="quizScore">0</span>/10</div>
+                    </div>
+                </div>
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quizProgress"></div>
+                </div>
+                <div id="quizContent">
+                    <!-- Quiz will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tables Quiz -->
+        <section class="page quiz-page" id="quiz-tables">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-question-circle"></i> Multiplication Tables Quiz
+                </h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div>
+                        <h3>Test Your Knowledge</h3>
+                        <p>Answer 10 questions about multiplication tables up to 30</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.2rem; font-weight: 600;">Score: <span id="quizScoreTables">0</span>/10</div>
+                    </div>
+                </div>
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quizProgressTables"></div>
+                </div>
+                <div id="quizContentTables">
+                    <!-- Quiz will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cubes Quiz -->
+        <section class="page quiz-page" id="quiz-cubes">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-question-circle"></i> Cubes Quiz
+                </h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div>
+                        <h3>Test Your Knowledge</h3>
+                        <p>Answer 10 questions about cubes of numbers from 1 to 15</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.2rem; font-weight: 600;">Score: <span id="quizScoreCubes">0</span>/10</div>
+                    </div>
+                </div>
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quizProgressCubes"></div>
+                </div>
+                <div id="quizContentCubes">
+                    <!-- Quiz will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Primes Quiz -->
+        <section class="page quiz-page" id="quiz-primes">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-question-circle"></i> Prime Numbers Quiz
+                </h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div>
+                        <h3>Test Your Knowledge</h3>
+                        <p>Answer 10 questions about prime numbers and their properties</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.2rem; font-weight: 600;">Score: <span id="quizScorePrimes">0</span>/10</div>
+                    </div>
+                </div>
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quizProgressPrimes"></div>
+                </div>
+                <div id="quizContentPrimes">
+                    <!-- Quiz will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Calcoo • Math Mastery App • Designed for SSC, Railways & Competitive Exams • 2025 Edition</p>
+        <p style="margin-top: 0.5rem;">Practice daily for best results. All the best for your exams!</p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const menuToggle = document.getElementById('menuToggle');
+        const drawer = document.getElementById('drawer');
+        const closeDrawer = document.getElementById('closeDrawer');
+        const overlay = document.getElementById('overlay');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const startLearningBtn = document.getElementById('startLearning');
+        const themeToggle = document.getElementById('themeToggle');
+        const shareAppBtn = document.getElementById('shareApp');
+        const shareWhatsappBtn = document.getElementById('shareWhatsapp');
+        const shareTwitterBtn = document.getElementById('shareTwitter');
+        const resetProgressBtn = document.getElementById('resetProgress');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        // Data for the app
+        const squares = Array.from({length: 50}, (_, i) => i + 1);
+        const cubes = Array.from({length: 15}, (_, i) => i + 1);
+        const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71];
+        const tables = Array.from({length: 30}, (_, i) => i + 1);
+        
+        // Quiz data and progress tracking
+        let currentQuiz = {
+            type: '',
+            questions: [],
+            currentQuestion: 0,
+            score: 0
+        };
+        
+        // Progress data structure
+        let progressData = {
+            squares: { attempts: 0, highestScore: 0, averageScore: 0, lastScore: 0 },
+            tables: { attempts: 0, highestScore: 0, averageScore: 0, lastScore: 0 },
+            cubes: { attempts: 0, highestScore: 0, averageScore: 0, lastScore: 0 },
+            primes: { attempts: 0, highestScore: 0, averageScore: 0, lastScore: 0 },
+            learningProgress: {
+                squares: 0,
+                tables: 0,
+                cubes: 0,
+                primes: 0,
+                tricks: 0
+            }
+        };
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load progress data from localStorage
+            loadProgressData();
+            
+            // Initialize squares grid
+            const squaresGrid = document.getElementById('squaresGrid');
+            squares.forEach(num => {
+                const card = document.createElement('div');
+                card.className = 'number-card';
+                card.style.animationDelay = `${(num-1)*0.02}s`;
+                card.innerHTML = `
+                    <div class="number">${num}</div>
+                    <div class="value">${num*num}</div>
+                    <div class="card-label">Square</div>
+                `;
+                squaresGrid.appendChild(card);
+            });
+            
+            // Initialize cubes grid
+            const cubesGrid = document.getElementById('cubesGrid');
+            cubes.forEach(num => {
+                const card = document.createElement('div');
+                card.className = 'number-card';
+                card.style.animationDelay = `${(num-1)*0.03}s`;
+                card.innerHTML = `
+                    <div class="number">${num}</div>
+                    <div class="value">${num*num*num}</div>
+                    <div class="card-label">Cube</div>
+                `;
+                cubesGrid.appendChild(card);
+            });
+            
+            // Initialize primes grid
+            const primesGrid = document.getElementById('primesGrid');
+            primes.forEach((num, index) => {
+                const card = document.createElement('div');
+                card.className = 'number-card';
+                card.style.animationDelay = `${index*0.03}s`;
+                card.innerHTML = `
+                    <div class="number">${num}</div>
+                    <div class="value">Prime</div>
+                    <div class="card-label">#${index+1}</div>
+                `;
+                primesGrid.appendChild(card);
+            });
+            
+            // Initialize table selector
+            const tableNumberSelect = document.getElementById('tableNumber');
+            tables.forEach(num => {
+                const option = document.createElement('option');
+                option.value = num;
+                option.textContent = `Table of ${num}`;
+                tableNumberSelect.appendChild(option);
+            });
+            
+            // Load initial table
+            loadTable(1);
+            
+            // Load progress dashboard
+            updateProgressDashboard();
+            
+            // Check theme from localStorage
+            const savedTheme = localStorage.getItem('calcoo-theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.remove('light-theme');
+                document.body.classList.add('dark-theme');
+                themeToggle.checked = true;
+            }
+            
+            // Event listeners
+            tableNumberSelect.addEventListener('change', function() {
+                loadTable(parseInt(this.value));
+            });
+            
+            // Quiz buttons
+            document.getElementById('squaresQuizBtn').addEventListener('click', () => {
+                showPage('quiz-squares');
+                startQuiz('squares');
+            });
+            
+            document.getElementById('tablesQuizBtn').addEventListener('click', () => {
+                showPage('quiz-tables');
+                startQuiz('tables');
+            });
+            
+            document.getElementById('cubesQuizBtn').addEventListener('click', () => {
+                showPage('quiz-cubes');
+                startQuiz('cubes');
+            });
+            
+            document.getElementById('primesQuizBtn').addEventListener('click', () => {
+                showPage('quiz-primes');
+                startQuiz('primes');
+            });
+            
+            // Learning tips buttons
+            document.getElementById('learnSquares').addEventListener('click', () => {
+                alert('Squares Learning Tip: Focus on patterns! Squares of numbers ending with 5 always end with 25. The difference between consecutive squares increases by 2 each time: 1, 4, 9, 16, 25... (differences: 3, 5, 7, 9...)');
+            });
+            
+            document.getElementById('learnTables').addEventListener('click', () => {
+                alert('Tables Learning Tip: Practice tables in groups. Learn tables of 1-10 first, then 11-20, then 21-30. Use multiplication patterns: For table of 9, the tens digit increases by 1 and units digit decreases by 1 (09, 18, 27, 36...).');
+            });
+            
+            document.getElementById('learnCubes').addEventListener('click', () => {
+                alert('Cubes Learning Tip: Memorize cubes up to 10 first. Notice that cubes of numbers ending with 1, 4, 5, 6, 9 end with the same digit. Cube of 1 is 1, 4 is 64, 5 is 125, 6 is 216, 9 is 729.');
+            });
+            
+            document.getElementById('learnPrimes').addEventListener('click', () => {
+                alert('Prime Numbers Tip: All prime numbers except 2 and 5 end with 1, 3, 7, or 9. Remember the first 20 primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71.');
+            });
+            
+            document.getElementById('moreTricks').addEventListener('click', () => {
+                alert('More tricks coming soon! Practice the existing tricks daily for better speed in calculations.');
+            });
+            
+            document.getElementById('startLearning').addEventListener('click', () => {
+                showPage('squares');
+            });
+            
+            // Theme toggle
+            themeToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    document.body.classList.remove('light-theme');
+                    document.body.classList.add('dark-theme');
+                    localStorage.setItem('calcoo-theme', 'dark');
+                } else {
+                    document.body.classList.remove('dark-theme');
+                    document.body.classList.add('light-theme');
+                    localStorage.setItem('calcoo-theme', 'light');
+                }
+            });
+            
+            // Share buttons
+            shareAppBtn.addEventListener('click', function() {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Calcoo - Math Mastery App',
+                        text: 'Master math for competitive exams with Calcoo! Learn squares, cubes, tables, and calculation tricks.',
+                        url: window.location.href
+                    });
+                } else {
+                    // Fallback for browsers that don't support Web Share API
+                    navigator.clipboard.writeText(window.location.href);
+                    showToast('Link copied to clipboard!');
+                }
+            });
+            
+            shareWhatsappBtn.addEventListener('click', function() {
+                const text = 'Check out Calcoo - Math Mastery App for competitive exams! ' + window.location.href;
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+            });
+            
+            shareTwitterBtn.addEventListener('click', function() {
+                const text = 'Master math for competitive exams with Calcoo! ' + window.location.href;
+                window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
+            });
+            
+            // Reset progress button
+            resetProgressBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                    resetProgressData();
+                    updateProgressDashboard();
+                    showToast('Progress reset successfully!');
+                }
+            });
+        });
+        
+        // Function to load progress data from localStorage
+        function loadProgressData() {
+            const savedData = localStorage.getItem('calcoo-progress');
+            if (savedData) {
+                progressData = JSON.parse(savedData);
+            }
+        }
+        
+        // Function to save progress data to localStorage
+        function saveProgressData() {
+            localStorage.setItem('calcoo-progress', JSON.stringify(progressData));
+        }
+        
+        // Function to reset progress data
+        function resetProgressData() {
+            progressData = {
+                squares: { attempts: 0, highestScore: 0, averageScore: 0, lastScore: 0 },
+                tables: { attempts: 0, highestScore: 0, averageScore: 0, lastScore: 0 },
+                cubes: { attempts: 0, highestScore: 0, averageScore: 0, lastScore: 0 },
+                primes: { attempts: 0, highestScore: 0, averageScore: 0, lastScore: 0 },
+                learningProgress: {
+                    squares: 0,
+                    tables: 0,
+                    cubes: 0,
+                    primes: 0,
+                    tricks: 0
+                }
+            };
+            saveProgressData();
+        }
+        
+        // Function to update progress after a quiz
+        function updateQuizProgress(quizType, score) {
+            const quizData = progressData[quizType];
+            quizData.attempts++;
+            quizData.lastScore = score;
+            
+            if (score > quizData.highestScore) {
+                quizData.highestScore = score;
+            }
+            
+            // Update average score
+            const totalPoints = quizData.averageScore * (quizData.attempts - 1) + score;
+            quizData.averageScore = totalPoints / quizData.attempts;
+            
+            // Update learning progress
+            progressData.learningProgress[quizType] = Math.min(100, Math.round((quizData.averageScore / 10) * 100));
+            
+            saveProgressData();
+            updateProgressDashboard();
+        }
+        
+        // Function to update progress dashboard
+        function updateProgressDashboard() {
+            const progressStats = document.getElementById('progressStats');
+            const quizChart = document.getElementById('quizChart');
+            const learningChart = document.getElementById('learningChart');
+            
+            // Clear existing content
+            progressStats.innerHTML = '';
+            quizChart.innerHTML = '';
+            learningChart.innerHTML = '';
+            
+            // Quiz types data
+            const quizTypes = [
+                { key: 'squares', name: 'Squares', icon: 'fa-square', color: '#4361ee' },
+                { key: 'tables', name: 'Tables', icon: 'fa-times', color: '#f72585' },
+                { key: 'cubes', name: 'Cubes', icon: 'fa-cube', color: '#4cc9f0' },
+                { key: 'primes', name: 'Primes', icon: 'fa-leaf', color: '#f8961e' }
+            ];
+            
+            // Create progress cards
+            quizTypes.forEach(quiz => {
+                const data = progressData[quiz.key];
+                const percentage = data.highestScore ? Math.round((data.highestScore / 10) * 100) : 0;
+                
+                const card = document.createElement('div');
+                card.className = 'progress-card';
+                card.innerHTML = `
+                    <div class="progress-card-header">
+                        <div class="progress-card-title">
+                            <i class="fas ${quiz.icon}"></i> ${quiz.name}
+                        </div>
+                        <div class="progress-card-score">${data.highestScore}/10</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${percentage}%; background: ${quiz.color};"></div>
+                    </div>
+                    <div class="progress-percentage">${percentage}% • ${data.attempts} attempts</div>
+                `;
+                
+                progressStats.appendChild(card);
+            });
+            
+            // Create quiz performance chart
+            quizTypes.forEach((quiz, index) => {
+                const data = progressData[quiz.key];
+                const height = data.highestScore ? (data.highestScore / 10) * 100 : 10;
+                
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                bar.style.height = `${height}%`;
+                bar.style.background = `linear-gradient(to top, ${quiz.color}, ${quiz.color}80)`;
+                bar.innerHTML = `
+                    <div class="chart-bar-value">${data.highestScore}/10</div>
+                    <div class="chart-bar-label">${quiz.name}</div>
+                `;
+                
+                quizChart.appendChild(bar);
+            });
+            
+            // Create learning progress chart
+            const learningAreas = [
+                { key: 'squares', name: 'Squares', icon: 'fa-square', color: '#4361ee' },
+                { key: 'tables', name: 'Tables', icon: 'fa-times', color: '#f72585' },
+                { key: 'cubes', name: 'Cubes', icon: 'fa-cube', color: '#4cc9f0' },
+                { key: 'primes', name: 'Primes', icon: 'fa-leaf', color: '#f8961e' },
+                { key: 'tricks', name: 'Tricks', icon: 'fa-lightbulb', color: '#7209b7' }
+            ];
+            
+            learningAreas.forEach((area, index) => {
+                const progress = progressData.learningProgress[area.key] || 0;
+                const height = progress;
+                
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                bar.style.height = `${height}%`;
+                bar.style.background = `linear-gradient(to top, ${area.color}, ${area.color}80)`;
+                bar.innerHTML = `
+                    <div class="chart-bar-value">${progress}%</div>
+                    <div class="chart-bar-label">${area.name}</div>
+                `;
+                
+                learningChart.appendChild(bar);
+            });
+        }
+        
+        // Function to show toast notification
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Function to load multiplication table
+        function loadTable(number) {
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = '';
+            
+            // Update learning progress when viewing a table
+            if (progressData.learningProgress.tables < 100) {
+                progressData.learningProgress.tables = Math.min(100, progressData.learningProgress.tables + 2);
+                saveProgressData();
+                updateProgressDashboard();
+            }
+            
+            for (let i = 1; i <= 10; i++) {
+                const row = document.createElement('tr');
+                const firstCell = document.createElement('td');
+                firstCell.textContent = `${number} × ${i}`;
+                firstCell.style.fontWeight = '700';
+                
+                const secondCell = document.createElement('td');
+                secondCell.textContent = number * i;
+                secondCell.style.color = 'var(--primary)';
+                secondCell.style.fontWeight = '800';
+                
+                const thirdCell = document.createElement('td');
+                thirdCell.textContent = `${number} × ${i+10}`;
+                thirdCell.style.fontWeight = '700';
+                
+                const fourthCell = document.createElement('td');
+                fourthCell.textContent = number * (i+10);
+                fourthCell.style.color = 'var(--primary)';
+                fourthCell.style.fontWeight = '800';
+                
+                row.appendChild(firstCell);
+                row.appendChild(secondCell);
+                row.appendChild(thirdCell);
+                row.appendChild(fourthCell);
+                tableBody.appendChild(row);
+            }
+        }
+        
+        // Function to start a quiz
+        function startQuiz(type) {
+            currentQuiz.type = type;
+            currentQuiz.questions = generateQuestions(type);
+            currentQuiz.currentQuestion = 0;
+            currentQuiz.score = 0;
+            
+            updateQuizUI();
+        }
+        
+        // Function to generate quiz questions
+        function generateQuestions(type) {
+            const questions = [];
+            
+            if (type === 'squares') {
+                // Generate 10 random square questions
+                for (let i = 0; i < 10; i++) {
+                    const num = Math.floor(Math.random() * 50) + 1;
+                    const correctAnswer = num * num;
+                    
+                    // Generate wrong answers
+                    const wrongAnswers = [
+                        correctAnswer + 10,
+                        correctAnswer - 5,
+                        (num + 1) * (num + 1),
+                        (num - 1) * (num - 1)
+                    ].filter(val => val > 0 && val !== correctAnswer);
+                    
+                    // Shuffle and pick 3 wrong answers
+                    const shuffledWrong = wrongAnswers.sort(() => Math.random() - 0.5).slice(0, 3);
+                    
+                    // Combine and shuffle all answers
+                    const allAnswers = [correctAnswer, ...shuffledWrong];
+                    const shuffledAnswers = allAnswers.sort(() => Math.random() - 0.5);
+                    
+                    questions.push({
+                        question: `What is the square of ${num}?`,
+                        correctAnswer: correctAnswer,
+                        answers: shuffledAnswers
+                    });
+                }
+            } else if (type === 'tables') {
+                // Generate 10 random multiplication table questions
+                for (let i = 0; i < 10; i++) {
+                    const num1 = Math.floor(Math.random() * 30) + 1;
+                    const num2 = Math.floor(Math.random() * 10) + 1;
+                    const correctAnswer = num1 * num2;
+                    
+                    // Generate wrong answers
+                    const wrongAnswers = [
+                        correctAnswer + num1,
+                        correctAnswer - num2,
+                        (num1 - 1) * num2,
+                        num1 * (num2 + 1)
+                    ].filter(val => val > 0 && val !== correctAnswer);
+                    
+                    // Shuffle and pick 3 wrong answers
+                    const shuffledWrong = wrongAnswers.sort(() => Math.random() - 0.5).slice(0, 3);
+                    
+                    // Combine and shuffle all answers
+                    const allAnswers = [correctAnswer, ...shuffledWrong];
+                    const shuffledAnswers = allAnswers.sort(() => Math.random() - 0.5);
+                    
+                    questions.push({
+                        question: `What is ${num1} × ${num2}?`,
+                        correctAnswer: correctAnswer,
+                        answers: shuffledAnswers
+                    });
+                }
+            } else if (type === 'cubes') {
+                // Generate 10 random cube questions
+                for (let i = 0; i < 10; i++) {
+                    const num = Math.floor(Math.random() * 15) + 1;
+                    const correctAnswer = num * num * num;
+                    
+                    // Generate wrong answers
+                    const wrongAnswers = [
+                        correctAnswer + 50,
+                        correctAnswer - 20,
+                        (num + 1) * (num + 1) * (num + 1),
+                        (num - 1) * (num - 1) * (num - 1)
+                    ].filter(val => val > 0 && val !== correctAnswer);
+                    
+                    // Shuffle and pick 3 wrong answers
+                    const shuffledWrong = wrongAnswers.sort(() => Math.random() - 0.5).slice(0, 3);
+                    
+                    // Combine and shuffle all answers
+                    const allAnswers = [correctAnswer, ...shuffledWrong];
+                    const shuffledAnswers = allAnswers.sort(() => Math.random() - 0.5);
+                    
+                    questions.push({
+                        question: `What is the cube of ${num}?`,
+                        correctAnswer: correctAnswer,
+                        answers: shuffledAnswers
+                    });
+                }
+            } else if (type === 'primes') {
+                // Generate 10 random prime questions
+                const primeQuestions = [
+                    {
+                        question: "Which of these is a prime number?",
+                        correctAnswer: 17,
+                        answers: [15, 16, 17, 18]
+                    },
+                    {
+                        question: "What is the sum of the first three prime numbers?",
+                        correctAnswer: 10,
+                        answers: [6, 8, 10, 12]
+                    },
+                    {
+                        question: "Which of these is NOT a prime number?",
+                        correctAnswer: 49,
+                        answers: [47, 49, 53, 59]
+                    },
+                    {
+                        question: "How many prime numbers are there between 1 and 20?",
+                        correctAnswer: 8,
+                        answers: [7, 8, 9, 10]
+                    },
+                    {
+                        question: "What is the 5th prime number?",
+                        correctAnswer: 11,
+                        answers: [7, 11, 13, 17]
+                    },
+                    {
+                        question: "Which of these is a prime number?",
+                        correctAnswer: 31,
+                        answers: [33, 35, 31, 39]
+                    },
+                    {
+                        question: "What is the smallest prime number?",
+                        correctAnswer: 2,
+                        answers: [1, 2, 3, 5]
+                    },
+                    {
+                        question: "Which of these numbers is a twin prime with 41?",
+                        correctAnswer: 43,
+                        answers: [37, 39, 43, 47]
+                    },
+                    {
+                        question: "What is the only even prime number?",
+                        correctAnswer: 2,
+                        answers: [0, 2, 4, 6]
+                    },
+                    {
+                        question: "Which of these is NOT a prime number?",
+                        correctAnswer: 91,
+                        answers: [89, 91, 97, 101]
+                    }
+                ];
+                
+                return primeQuestions.sort(() => Math.random() - 0.5);
+            }
+            
+            return questions;
+        }
+        
+        // Function to update quiz UI
+        function updateQuizUI() {
+            const quizType = currentQuiz.type;
+            const quizContainerId = `quizContent${quizType === 'squares' ? '' : 
+                                    quizType === 'tables' ? 'Tables' : 
+                                    quizType === 'cubes' ? 'Cubes' : 'Primes'}`;
+            const quizContainer = document.getElementById(quizContainerId);
+            const progressBarId = `quizProgress${quizType === 'squares' ? '' : 
+                                  quizType === 'tables' ? 'Tables' : 
+                                  quizType === 'cubes' ? 'Cubes' : 'Primes'}`;
+            const progressBar = document.getElementById(progressBarId);
+            const scoreElementId = `quizScore${quizType === 'squares' ? '' : 
+                                   quizType === 'tables' ? 'Tables' : 
+                                   quizType === 'cubes' ? 'Cubes' : 'Primes'}`;
+            const scoreElement = document.getElementById(scoreElementId);
+            
+            if (currentQuiz.currentQuestion >= currentQuiz.questions.length) {
+                // Quiz completed - update progress
+                updateQuizProgress(quizType, currentQuiz.score);
+                
+                // Show results
+                const percentage = Math.round((currentQuiz.score / currentQuiz.questions.length) * 100);
+                let message = '';
+                let icon = '';
+                
+                if (percentage >= 90) {
+                    message = "Excellent! You've mastered this topic.";
+                    icon = 'trophy';
+                } else if (percentage >= 70) {
+                    message = "Good job! You have a solid understanding.";
+                    icon = 'star';
+                } else if (percentage >= 50) {
+                    message = "Not bad! Keep practicing to improve.";
+                    icon = 'graduation-cap';
+                } else {
+                    message = "Keep practicing! Review the learning section and try again.";
+                    icon = 'book';
+                }
+                
+                quizContainer.innerHTML = `
+                    <div class="quiz-result">
+                        <div class="result-icon">
+                            <i class="fas fa-${icon}"></i>
+                        </div>
+                        <div class="result-score">${currentQuiz.score}/${currentQuiz.questions.length}</div>
+                        <div class="result-message">${message}</div>
+                        <button class="btn btn-primary" id="restartQuiz">
+                            <i class="fas fa-redo"></i> Try Again
+                        </button>
+                        <button class="btn btn-outline" id="backToLearning" style="margin-left: 1rem;">
+                            <i class="fas fa-book"></i> Back to Learning
+                        </button>
+                    </div>
+                `;
+                
+                // Update progress bar
+                progressBar.style.width = '100%';
+                
+                // Update score display
+                scoreElement.textContent = currentQuiz.score;
+                
+                // Add event listeners to buttons
+                document.getElementById('restartQuiz').addEventListener('click', () => {
+                    startQuiz(currentQuiz.type);
+                });
+                
+                document.getElementById('backToLearning').addEventListener('click', () => {
+                    showPage(currentQuiz.type);
+                });
+                
+                return;
+            }
+            
+            const question = currentQuiz.questions[currentQuiz.currentQuestion];
+            
+            // Create question HTML
+            let answersHTML = '';
+            question.answers.forEach((answer, index) => {
+                answersHTML += `
+                    <div class="option" data-answer="${answer}">
+                        ${answer}
+                    </div>
+                `;
+            });
+            
+            quizContainer.innerHTML = `
+                <div class="question">${question.question}</div>
+                <div class="options-container">
+                    ${answersHTML}
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn btn-primary" id="nextQuestion" disabled>
+                        <i class="fas fa-arrow-right"></i> Next Question
+                    </button>
+                </div>
+            `;
+            
+            // Update progress bar
+            const progress = ((currentQuiz.currentQuestion) / currentQuiz.questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            // Update score display
+            scoreElement.textContent = currentQuiz.score;
+            
+            // Add event listeners to options
+            const options = quizContainer.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Enable next button
+                    document.getElementById('nextQuestion').disabled = false;
+                    
+                    // Check if answer is correct
+                    const selectedAnswer = parseInt(this.getAttribute('data-answer'));
+                    const isCorrect = selectedAnswer === question.correctAnswer;
+                    
+                    // Visual feedback
+                    if (isCorrect) {
+                        this.style.borderColor = 'var(--success)';
+                        this.style.background = 'rgba(76, 201, 240, 0.1)';
+                    } else {
+                        this.style.borderColor = 'var(--danger)';
+                        this.style.background = 'rgba(249, 65, 68, 0.1)';
+                        
+                        // Highlight correct answer
+                        options.forEach(opt => {
+                            if (parseInt(opt.getAttribute('data-answer')) === question.correctAnswer) {
+                                opt.style.borderColor = 'var(--success)';
+                                opt.style.background = 'rgba(76, 201, 240, 0.1)';
+                            }
+                        });
+                    }
+                    
+                    // Update score if correct
+                    if (isCorrect) {
+                        currentQuiz.score++;
+                        scoreElement.textContent = currentQuiz.score;
+                    }
+                    
+                    // Store the selected answer for next button
+                    document.getElementById('nextQuestion').setAttribute('data-selected', selectedAnswer);
+                });
+            });
+            
+            // Add event listener to next button
+            document.getElementById('nextQuestion').addEventListener('click', function() {
+                currentQuiz.currentQuestion++;
+                updateQuizUI();
+            });
+        }
+        
+        // Drawer functionality
+        menuToggle.addEventListener('click', function() {
+            drawer.classList.add('open');
+            overlay.classList.add('active');
+        });
+        
+        closeDrawer.addEventListener('click', function() {
+            drawer.classList.remove('open');
+            overlay.classList.remove('active');
+        });
+        
+        overlay.addEventListener('click', function() {
+            drawer.classList.remove('open');
+            this.classList.remove('active');
+        });
+        
+        // Navigation functionality
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Get the page to show
+                const pageId = this.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show the selected page
+                showPage(pageId);
+                
+                // Close drawer if open
+                drawer.classList.remove('open');
+                overlay.classList.remove('active');
+                
+                // Update learning progress when visiting a learning page
+                if (pageId === 'squares' && progressData.learningProgress.squares < 100) {
+                    progressData.learningProgress.squares = Math.min(100, progressData.learningProgress.squares + 5);
+                    saveProgressData();
+                    updateProgressDashboard();
+                } else if (pageId === 'cubes' && progressData.learningProgress.cubes < 100) {
+                    progressData.learningProgress.cubes = Math.min(100, progressData.learningProgress.cubes + 5);
+                    saveProgressData();
+                    updateProgressDashboard();
+                } else if (pageId === 'primes' && progressData.learningProgress.primes < 100) {
+                    progressData.learningProgress.primes = Math.min(100, progressData.learningProgress.primes + 5);
+                    saveProgressData();
+                    updateProgressDashboard();
+                } else if (pageId === 'tricks' && progressData.learningProgress.tricks < 100) {
+                    progressData.learningProgress.tricks = Math.min(100, progressData.learningProgress.tricks + 5);
+                    saveProgressData();
+                    updateProgressDashboard();
+                }
+            });
+        });
+        
+        // Function to show a specific page
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show the selected page
+            const activePage = document.getElementById(pageId);
+            activePage.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
